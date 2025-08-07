@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            /* margin: 0%;
+            padding: 0%; */
+            max-width: 80%;
+            display: flex;
+            justify-content: center;
+        }
+
+        table {
+            margin-top: 5%;
+            width: 80%;
+
+        }
+
+        table,
+        td,
+        th {
+            padding: 10px;
+            border: 1px solid blueviolet;
+            border-collapse: collapse;
+        }
+        .add{
+            margin-left: 0%;
+            margin-top: 2%;
+
+        }
+        a{
+            color: rgb(1, 105, 1);
+            border: 2px solid lightgreen;
+            padding: 10px;
+            background-color: lightcyan;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="add">
+        <a href="{{url_for('get')}}">+Add User</a>
+    </div>
+    <table>
+        <caption>User Details</caption>
+        <tr>
+            <th>UID</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Edit User</th>
+            <th>Delete</th>
+        </tr>
+        {% for row in datas %}
+        <tr>
+            <td>{{row.uid}}</td>
+            <td>{{row.username}}</td>
+            <td>{{row.email}}</td>
+            <td>Edit</a></td>
+            <td>Delete</td>
+            <td><a href="{{ur1_for('get_edit',nmae=row.Name)}}">Edit</a></td>
+            <td><a href="{{ur1_for('Delete',name=row.Name)}}">Delete</a></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</body>
+
+</html>
